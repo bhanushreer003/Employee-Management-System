@@ -1,0 +1,49 @@
+
+    # Python cache files
+    __pycache__/
+    *.py[cod]
+    *$py.class
+
+    # Virtual environments
+    .venv/
+    venv/
+    env/
+
+    # Environment variables and secrets
+    .env
+    .env.*
+    !.env.example
+
+    # SQLite databases and temporary files
+    *.db
+    *.sqlite
+    *.sqlite3
+    *.db-journal
+    *.db-wal
+    *.db-shm
+    *.sqlite-journal
+    *.sqlite-wal
+    *.sqlite-shm
+
+    # Flask instance data
+    instance/
+
+    # Editors and IDEs
+    .vscode/
+    .idea/
+
+    # Logs
+    *.log
+
+    # Testing and coverage
+    .pytest_cache/
+    .coverage
+    htmlcov/
+
+    # Build files
+    build/
+    dist/
+
+    # Operating-system files
+    .DS_Store
+    Thumbs.db

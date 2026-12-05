@@ -1,0 +1,2083 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Skyline Technologies | Employee Management System</title>
+
+
+    <link
+    rel="stylesheet"
+    href="styles.css"
+>
+
+<style>
+
+    /* =======================================================
+       LOGIN SCREEN
+    ======================================================== */
+
+    #loginScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #f5f7fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+    }
+
+    .login-box {
+        width: 380px;
+        max-width: 90%;
+        background: white;
+        padding: 35px;
+        border-radius: 10px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-box h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .login-box p {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .login-box label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .login-box input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 15px;
+    }
+
+    #loginButton {
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background: #007bff;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #loginButton:hover {
+        background: #0056b3;
+    }
+
+    #loginError {
+        display: none;
+        margin-top: 15px;
+        padding: 10px;
+        background: #ffe5e5;
+        color: #c00;
+        border-radius: 5px;
+        text-align: center;
+    }
+</style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =======================================================
+         LOGIN SCREEN
+    ======================================================== -->
+
+    <div id="loginScreen">
+
+        <div class="login-box">
+
+         <h1>Skyline Technologies</h1>  
+
+            <p>
+                Employee Management System
+            </p>
+
+            <label for="loginUsername">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Enter username"
+                autocomplete="username"
+            >
+
+            <label for="loginPassword">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter password"
+                autocomplete="current-password"
+            >
+
+            <button
+                id="loginButton"
+                type="button"
+            >
+                Login
+            </button>
+
+            <div id="loginError">
+                Invalid username or password.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         SIDEBAR
+    ======================================================== -->
+
+    <aside class="sidebar">
+
+        <h2>EMS</h2>
+
+        <nav>
+
+            <button id="dashboardButton">
+                Dashboard
+            </button>
+
+            <button id="employeesButton">
+                Employees
+            </button>
+
+            <button id="attendanceButton">
+                Attendance
+            </button>
+
+            <button id="departmentsButton">
+                Departments
+            </button>
+
+            <button id="reportsButton">
+                Reports
+            </button>
+
+            <button id="leaveButton">
+                Leave
+            </button>
+
+            <button id="userAccountsButton">
+                User Accounts
+            </button>
+
+            <button id="logoutButton" type="button">
+            Logout
+           </button>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =======================================================
+         MAIN CONTENT
+    ======================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- ===================================================
+             HEADER
+        ==================================================== -->
+
+        <header class="page-header">
+
+            <div>
+
+                <h1>Skyline Technologies</h1>
+
+                <p class="welcome">
+                    Welcome to the Employee Management Dashboard
+                </p>
+
+            </div>
+            
+            
+        <div class="header-actions">
+
+    <span id="headerProfileName" class="header-user-name"></span>
+
+    <button
+        id="themeButton"
+        title="Toggle Dark Mode"
+        type="button"
+    >
+        🌙
+    </button>
+
+</div>
+
+</header>
+
+
+    <section id="dashboardSection">
+
+    <h2>
+        Dashboard
+    </h2>
+
+    <section class="dashboard-cards">
+
+        <!-- TOTAL EMPLOYEES -->
+
+        <div class="card">
+
+            <h3>
+                Total Employees
+            </h3>
+
+            <strong id="totalEmployees">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- ACTIVE EMPLOYEES -->
+
+        <div class="card">
+
+            <h3>
+                Active Employees
+            </h3>
+
+            <strong id="activeEmployees">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- DEPARTMENTS -->
+
+        <div class="card">
+
+            <h3>
+                Departments
+            </h3>
+
+            <strong id="totalDepartments">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- ON LEAVE -->
+
+        <div class="card">
+
+            <h3>
+                On Leave
+            </h3>
+
+            <strong id="employeesOnLeave">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- PRESENT -->
+
+        <div class="card">
+
+            <h3>
+                Present
+            </h3>
+
+            <strong id="presentCount">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- ABSENT -->
+
+        <div class="card">
+
+            <h3>
+                Absent
+            </h3>
+
+            <strong id="absentCount">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- HALF DAY -->
+
+        <div class="card">
+
+            <h3>
+                Half Day
+            </h3>
+
+            <strong id="halfDayCount">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- WORK FROM HOME -->
+
+        <div class="card">
+
+            <h3>
+                Work From Home
+            </h3>
+
+            <strong id="wfhCount">
+                0
+            </strong>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+        <!-- ===================================================
+             EMPLOYEES
+        ==================================================== -->
+
+        <section
+            id="employeeSection"
+            class="employee-section"
+        >
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Employees
+                    </h2>
+
+                    <p>
+                        Manage employee information
+                    </p>
+
+                </div>
+
+
+                <div class="employee-actions">
+
+
+                    <!-- SEARCH -->
+
+                    <input
+                        type="search"
+                        id="searchEmployee"
+                        placeholder="Search employee..."
+                    >
+
+
+                    <!-- ADD EMPLOYEE -->
+
+                    <button
+                        id="addEmployeeButton"
+                        class="primary-button"
+                    >
+                        + Add Employee
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+                <!-- =================================================
+                    EMPLOYEE FORM
+                ================================================== -->
+                
+                <div
+                id="employeeForm"
+                class="employee-form"
+                style="display: none;"
+                >
+
+                    <h3 id="employeeFormTitle">
+                        Add New Employee
+                    </h3>
+
+
+                    <div class="form-group">
+
+
+                        <!-- EMPLOYEE NAME -->
+
+                        <div class="form-field">
+
+                            <label for="employeeName">
+                            Employee Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="employeeName"
+                            placeholder="Employee Name"
+                        >
+
+                    </div>
+
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="form-field">
+
+                        <label for="employeeDepartment">
+                            Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="employeeDepartment"
+                            placeholder="Department"
+                        >
+
+                    </div>
+
+
+
+                    <!-- POSITION -->
+
+                    <div class="form-field">
+
+                        <label for="employeePosition">
+                            Position
+                        </label>
+
+                        <input
+                            type="text"
+                            id="employeePosition"
+                            placeholder="Position"
+                        >
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-field">
+
+                        <label for="employeeEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="employeeEmail"
+                            placeholder="Email Address"
+                        >
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-field">
+
+                        <label for="employeePhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="employeePhone"
+                            placeholder="Phone Number"
+                        >
+
+                    </div>
+
+
+
+                    <!-- JOINING DATE -->
+
+                    <div class="form-field">
+
+                        <label for="employeeJoiningDate">
+                            Joining Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="employeeJoiningDate"
+                        >
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <div class="form-field">
+
+                        <label for="employeeStatus">
+                            Employee Status
+                        </label>
+
+                        <select id="employeeStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                            <option value="On Leave">
+                                On Leave
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- PROFILE PHOTO -->
+
+                    <div class="form-field">
+
+                        <label for="employeePhoto">
+                            Profile Photo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="employeePhoto"
+                            accept="image/*"
+                        >
+
+                        <small>
+                            Optional. Maximum size: 2 MB.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button
+                        id="saveEmployeeButton"
+                        class="save-button"
+                    >
+                        Save Employee
+                    </button>
+
+
+                    <button
+                        id="cancelEmployeeButton"
+                        class="cancel-button"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EMPLOYEE FILTERS
+            ================================================== -->
+
+            <div class="employee-filters">
+
+                <select id="departmentFilter">
+
+                    <option value="all">
+                        All Departments
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                    <option value="On Leave">
+                        On Leave
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EMPLOYEE TABLE
+            ================================================== -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th>
+                                Position
+                            </th>
+
+                            <th>
+                                Joining Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="employeeTableBody">
+
+                        <!-- JavaScript will add employees here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+<!-- =================================================
+     EMPLOYEE SELF PROFILE
+================================================== -->
+
+<section
+    id="employeeSelfProfileSection"
+    class="employee-section"
+    style="display:none;"
+>
+    <div class="section-header">
+        <div>
+            <h2>My Profile</h2>
+            <p>View your personal employee information</p>
+        </div>
+    </div>
+
+    <div
+        id="employeeSelfProfileContent"
+        class="employee-form"
+    >
+        <p>Loading your profile...</p>
+    </div>
+</section>
+
+
+        <!-- ===================================================
+             ATTENDANCE
+        ==================================================== -->
+
+        <section
+            id="attendanceSection"
+            class="content-section"
+        >
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Attendance
+                    </h2>
+
+                    <p>
+                        Manage daily employee attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+<!-- =================================================
+     MARK ATTENDANCE
+================================================== -->
+
+<button
+    id="addAttendanceButton"
+    class="primary-button"
+    type="button"
+>
+    + Mark Attendance
+</button>
+
+
+<!-- =================================================
+     MARK ATTENDANCE FORM
+================================================== -->
+
+<div
+    id="attendanceForm"
+    class="employee-form"
+    style="display: none;"
+>
+
+    <h3>
+        Mark Attendance
+    </h3>
+
+
+    <div class="form-group">
+
+
+        <!-- EMPLOYEE -->
+
+        <div class="form-field">
+
+            <label for="attendanceEmployee">
+                Employee
+            </label>
+
+            <select id="attendanceEmployee">
+
+                <option value="">
+                    Select Employee
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- DATE -->
+
+        <div class="form-field">
+
+            <label for="attendanceDate">
+                Date
+            </label>
+
+            <input
+                type="date"
+                id="attendanceDate"
+            >
+
+        </div>
+
+
+        <!-- ATTENDANCE STATUS -->
+
+        <div class="form-field">
+
+            <label for="attendanceStatus">
+                Attendance Status
+            </label>
+
+            <select id="attendanceStatus">
+
+                <option value="Present">
+                    Present
+                </option>
+
+                <option value="Absent">
+                    Absent
+                </option>
+
+                <option value="Half Day">
+                    Half Day
+                </option>
+
+                <option value="Work From Home">
+                    Work From Home
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- CHECK IN -->
+
+        <div class="form-field">
+
+            <label for="attendanceCheckIn">
+                Check In
+            </label>
+
+            <input
+                type="time"
+                id="attendanceCheckIn"
+            >
+
+        </div>
+
+
+        <!-- CHECK OUT -->
+
+        <div class="form-field">
+
+            <label for="attendanceCheckOut">
+                Check Out
+            </label>
+
+            <input
+                type="time"
+                id="attendanceCheckOut"
+            >
+
+        </div>
+
+
+        <!-- REMARKS -->
+
+        <div class="form-field">
+
+            <label for="attendanceRemarks">
+                Remarks
+            </label>
+
+            <input
+                type="text"
+                id="attendanceRemarks"
+                placeholder="Optional remarks"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM BUTTONS -->
+
+    <div class="form-buttons">
+
+        <button
+            id="saveAttendanceButton"
+            class="save-button"
+            type="button"
+        >
+            Mark Attendance
+        </button>
+
+
+        <button
+            id="clearAttendanceButton"
+            class="cancel-button"
+            type="button"
+        >
+            Clear
+        </button>
+
+    </div>
+
+</div>
+
+
+            <!-- =================================================
+                 ATTENDANCE TABLE
+            ================================================== -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Employee ID
+                            </th>
+
+                            <th>
+                                Employee Name
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Attendance
+                            </th>
+
+                            <th>
+                                Check In
+                            </th>
+
+                            <th>
+                                Check Out
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTableBody">
+
+                        <!-- JavaScript will add attendance records -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        
+
+<!-- ===================================================
+     DEPARTMENTS
+==================================================== -->
+
+<section
+    id="departmentsSection"
+    class="content-section"
+>
+
+
+<!-- SECTION HEADER -->
+
+<div class="section-header">
+
+    <div>
+
+        <h2>
+            Departments
+        </h2>
+
+        <p>
+            Manage employee departments
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <button
+            id="addDepartmentButton"
+            class="primary-button"
+        >
+            + Add Department
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     DEPARTMENT FORM
+================================================== -->
+
+<div
+    id="departmentForm"
+    class="employee-form"
+>
+
+    <h3>
+        Add Department
+    </h3>
+
+
+    <div class="form-group">
+
+
+        <!-- DEPARTMENT NAME -->
+
+        <div class="form-field">
+
+            <label for="departmentName">
+                Department Name
+            </label>
+
+            <input
+                type="text"
+                id="departmentName"
+                placeholder="Department Name"
+            >
+
+        </div>
+
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="form-field">
+
+            <label for="departmentDescription">
+                Description
+            </label>
+
+            <input
+                type="text"
+                id="departmentDescription"
+                placeholder="Department Description"
+            >
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FORM BUTTONS -->
+
+    <div class="form-buttons">
+
+        <button
+            id="saveDepartmentButton"
+            class="save-button"
+        >
+            Save Department
+        </button>
+
+
+        <button
+            id="cancelDepartmentButton"
+            class="cancel-button"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     DEPARTMENT CARDS
+================================================== -->
+
+<div
+    id="departmentContainer"
+    class="department-container"
+>
+
+    <!-- JavaScript will create department cards -->
+
+</div>
+
+
+</section>
+
+
+
+        <!-- ===================================================
+             LEAVE MANAGEMENT
+        ==================================================== -->
+
+        <section
+            id="leaveSection"
+            class="content-section"
+        >
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Leave Management
+                    </h2>
+
+                    <p>
+                        Manage employee leave applications
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LEAVE FORM
+            ================================================== -->
+
+            <div
+                id="leaveForm"
+                class="employee-form"
+            >
+
+                <h3>
+                    Apply for Leave
+                </h3>
+
+
+                <div class="form-group">
+
+
+                    <!-- EMPLOYEE -->
+
+                    <div class="form-field">
+
+                        <label for="leaveEmployee">
+                            Employee
+                        </label>
+
+                        <select id="leaveEmployee">
+
+                            <option value="">
+                                Select Employee
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- LEAVE TYPE -->
+
+                    <div class="form-field">
+
+                        <label for="leaveType">
+                            Leave Type
+                        </label>
+
+                        <select id="leaveType">
+
+                            <option value="Casual Leave">
+                                Casual Leave
+                            </option>
+
+                            <option value="Sick Leave">
+                                Sick Leave
+                            </option>
+
+                            <option value="Personal Leave">
+                                Personal Leave
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- FROM DATE -->
+
+                    <div class="form-field">
+
+                        <label for="leaveFromDate">
+                            From Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="leaveFromDate"
+                        >
+
+                    </div>
+
+
+
+                    <!-- TO DATE -->
+
+                    <div class="form-field">
+
+                        <label for="leaveToDate">
+                            To Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="leaveToDate"
+                        >
+
+                    </div>
+
+
+
+                    <!-- REASON -->
+
+                    <div class="form-field">
+
+                        <label for="leaveReason">
+                            Reason
+                        </label>
+
+                        <input
+                            type="text"
+                            id="leaveReason"
+                            placeholder="Reason for leave"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-buttons">
+
+                    <button
+                        id="saveLeaveButton"
+                        class="save-button"
+                    >
+                        Apply Leave
+                    </button>
+
+
+                    <button
+                        id="clearLeaveButton"
+                        class="cancel-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            
+<!-- =================================================
+     MONTHLY LEAVE CALENDAR
+================================================== -->
+
+<div id="leaveCalendar" class="leave-calendar">
+
+    <div class="leave-calendar-header">
+
+        <div>
+            <h3>Monthly Leave Calendar</h3>
+            <p>View employee leave dates and statuses</p>
+        </div>
+
+        <div class="leave-calendar-navigation">
+
+            <button
+                id="previousLeaveMonth"
+                type="button"
+                aria-label="Previous month"
+            >
+                &#8592;
+            </button>
+
+            <strong id="leaveCalendarMonth">
+                Loading month...
+            </strong>
+
+            <button
+                id="nextLeaveMonth"
+                type="button"
+                aria-label="Next month"
+            >
+                &#8594;
+            </button>
+
+            <button
+                id="todayLeaveMonth"
+                type="button"
+            >
+                Today
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- LEAVE STATUS LEGEND -->
+
+    <div class="leave-calendar-legend">
+
+        <span class="leave-calendar-legend-item">
+            <span class="leave-calendar-dot pending"></span>
+            Pending
+        </span>
+
+        <span class="leave-calendar-legend-item">
+            <span class="leave-calendar-dot approved"></span>
+            Approved
+        </span>
+
+        <span class="leave-calendar-legend-item">
+            <span class="leave-calendar-dot rejected"></span>
+            Rejected
+        </span>
+
+        <span class="leave-calendar-legend-item">
+            <span class="leave-calendar-dot cancelled"></span>
+            Cancelled
+        </span>
+
+    </div>
+
+    <!-- JAVASCRIPT WILL GENERATE THE MONTHLY DAYS -->
+
+    <div
+        id="leaveCalendarGrid"
+        class="leave-calendar-grid"
+        aria-label="Monthly leave calendar"
+    ></div>
+
+    <!-- SELECTED DATE DETAILS -->
+
+    <div
+        id="leaveCalendarDetails"
+        class="leave-calendar-details"
+        aria-live="polite"
+    >
+        <p>Select a date to view leave details.</p>
+    </div>
+
+</div>
+
+            <!-- =================================================
+                 LEAVE TABLE
+            ================================================== -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Employee ID
+                            </th>
+
+                            <th>
+                                Employee Name
+                            </th>
+
+                            <th>
+                                Leave Type
+                            </th>
+
+                            <th>
+                                From
+                            </th>
+
+                            <th>
+                                To
+                            </th>
+
+                            <th>
+                                Reason
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="leaveTableBody">
+
+                        <!-- JavaScript will add leave records -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        
+
+
+
+        <!-- ===================================================
+             REPORTS
+        ==================================================== -->
+
+        <section
+            id="reportsSection"
+            class="content-section"
+        >
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Reports
+                    </h2>
+
+                    <p>
+                        Employee, attendance and leave reports
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REPORT CARDS
+            ================================================== -->
+
+            <div class="report-cards">
+
+
+                <!-- EMPLOYEE REPORT -->
+
+                <div class="card">
+
+                    <h3>
+                        Employee Report
+                    </h3>
+
+                    <p>
+                        View complete employee information.
+                    </p>
+
+                    <button id="employeeReportButton">
+                        View Report
+                    </button>
+
+                </div>
+
+
+
+                <!-- ATTENDANCE REPORT -->
+
+                <div class="card">
+
+                    <h3>
+                        Attendance Report
+                    </h3>
+
+                    <p>
+                        View employee attendance records.
+                    </p>
+
+                    <button id="attendanceReportButton">
+                        View Report
+                    </button>
+
+                </div>
+
+
+
+                <!-- LEAVE REPORT -->
+
+                <div class="card">
+
+                    <h3>
+                        Leave Report
+                    </h3>
+
+                    <p>
+                        View employee leave information.
+                    </p>
+
+                    <button id="leaveReportButton">
+                        View Report
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================
+             USER ACCOUNTS
+        ==================================================== -->
+
+        <section
+            id="userAccountsSection"
+            class="content-section"
+        >
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        User Accounts
+                    </h2>
+
+                    <p>
+                        Manage employee login accounts
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 CREATE USER ACCOUNT
+            ================================================== -->
+
+
+            <!-- CREATE USER ACCOUNT TOGGLE BUTTON -->
+
+<button
+    id="toggleUserAccountFormButton"
+    class="primary-button"
+    type="button"
+>
+    + Create User Account
+</button>
+
+
+<!-- CREATE USER ACCOUNT FORM -->
+
+<div
+    id="userAccountForm"
+    class="employee-form"
+    style="display: none;"
+>
+
+    <h3>
+        Create User Account
+    </h3>
+
+    <div class="form-group">
+
+        <!-- USERNAME -->
+
+        <div class="form-field">
+
+            <label for="userUsername">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="userUsername"
+                placeholder="Enter username"
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-field">
+
+            <label for="userPassword">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="userPassword"
+                placeholder="Enter password"
+            >
+
+        </div>
+
+
+        <!-- ROLE -->
+
+        <!-- <div class="form-field">
+
+            <label for="userRole">
+                Role
+            </label>
+
+            <select id="userRole">
+
+                <option value="hr">
+                    HR
+                </option>
+
+                <option value="employee">
+                    Management
+                </option>
+
+                <option value="employee">
+                    Employee
+                </option>
+
+            </select>
+
+        </div> -->
+
+
+<!-- ROLE -->
+
+<div class="form-field">
+
+    <label for="userRole">
+        Role
+    </label>
+
+    <select id="userRole">
+
+        <option value="hr">
+            HR
+        </option>
+
+        <option value="management">
+            Management
+        </option>
+
+        <option value="employee">
+            Employee
+        </option>
+
+    </select>
+
+</div>
+
+
+
+        <!-- EMPLOYEE -->
+
+        <div
+            class="form-field"
+            id="userEmployeeField"
+        >
+
+            <label for="userEmployee">
+                Employee
+            </label>
+
+            <select id="userEmployee">
+
+                <option value="">
+                    Select Employee
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM BUTTONS -->
+
+    <div class="form-buttons">
+
+        <button
+            id="saveUserButton"
+            class="save-button"
+            type="button"
+        >
+            Create Account
+        </button>
+
+        <button
+            id="cancelUserButton"
+            class="cancel-button"
+            type="button"
+        >
+            Clear
+        </button>
+
+    </div>
+
+</div>
+
+
+
+            <!-- =================================================
+                 USER ACCOUNTS TABLE
+            ================================================== -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Username
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Employee ID
+                            </th>
+
+                            <th>
+                                Employee Name
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="userTableBody">
+
+                        <!-- JavaScript will add user accounts -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =======================================================
+         EMPLOYEE PROFILE MODAL
+    ======================================================== -->
+
+    <div
+        id="employeeProfileModal"
+        class="profile-modal"
+    >
+
+        <div class="profile-content">
+
+            <h2>
+                Employee Profile
+            </h2>
+
+
+
+            <!-- =================================================
+                 PROFILE PHOTO
+            ================================================== -->
+
+            <div class="profile-photo-container">
+
+                <img
+                    id="profilePhoto"
+                    src=""
+                    alt="Employee Photo"
+                    class="profile-photo"
+                >
+
+                <div
+                    id="profileInitials"
+                    class="profile-initials"
+                >
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROFILE DETAILS
+            ================================================== -->
+
+            <div class="profile-details">
+
+
+                <p>
+
+                    <strong>
+                        Employee ID:
+                    </strong>
+
+                    <span id="profileID"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Name:
+                    </strong>
+
+                    <span id="profileName"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Department:
+                    </strong>
+
+                    <span id="profileDepartment"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Position:
+                    </strong>
+
+                    <span id="profilePosition"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Email:
+                    </strong>
+
+                    <span id="profileEmail"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Phone:
+                    </strong>
+
+                    <span id="profilePhone"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Joining Date:
+                    </strong>
+
+                    <span id="profileJoiningDate"></span>
+
+                </p>
+
+
+
+                <p>
+
+                    <strong>
+                        Status:
+                    </strong>
+
+                    <span id="profileStatus"></span>
+
+                </p>
+
+            </div>
+
+
+            <div id="employeeLeaveRequest" style="margin-top:25px; padding-top:20px; border-top:1px solid #ddd;">
+
+    <h3>Request Leave</h3>
+
+    <div style="margin-top:15px;">
+
+        <label for="requestLeaveType">Leave Type</label>
+        <select id="requestLeaveType" style="display:block; width:100%; padding:10px; margin-top:5px;">
+            <option value="">Select Leave Type</option>
+            <option value="Casual Leave">Casual Leave</option>
+            <option value="Sick Leave">Sick Leave</option>
+            <option value="Annual Leave">Annual Leave</option>
+            <option value="Other">Other</option>
+        </select>
+
+    </div>
+
+    <div style="margin-top:15px;">
+
+        <label for="requestLeaveFrom">From Date</label>
+        <input
+            type="date"
+            id="requestLeaveFrom"
+            style="display:block; width:100%; padding:10px; margin-top:5px;"
+        >
+
+    </div>
+
+    <div style="margin-top:15px;">
+
+        <label for="requestLeaveTo">To Date</label>
+        <input
+            type="date"
+            id="requestLeaveTo"
+            style="display:block; width:100%; padding:10px; margin-top:5px;"
+        >
+
+    </div>
+
+    <div style="margin-top:15px;">
+
+        <label for="requestLeaveReason">Reason</label>
+        <textarea
+            id="requestLeaveReason"
+            rows="3"
+            placeholder="Enter reason for leave"
+            style="display:block; width:100%; padding:10px; margin-top:5px; resize:vertical;"
+        ></textarea>
+
+    </div>
+
+    <button
+        id="requestLeaveButton"
+        type="button"
+        class="submit-button"
+        style="margin-top:15px;"
+    >
+        Request Leave
+    </button>
+
+</div>
+
+            <!-- CLOSE BUTTON -->
+
+            <button
+                id="closeProfileButton2"
+                class="cancel-button"
+            >
+                Close
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =======================================================
+         JAVASCRIPT
+    ======================================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
+
